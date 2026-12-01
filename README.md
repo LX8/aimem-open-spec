@@ -37,7 +37,7 @@ cargo run --release -- export-manifest
 ## Companion Open-Source Repositories
 
 - **Epistemic & Formal-Proof Verifier (`Rust` / `Wasm`, `GPL-3.0-or-later`):** https://github.com/LX8/tupa-epistemic-verifier
-- **Pharos Offline Democratic-Resilience Observatory (`GPL-3.0-or-later` / `CC BY-SA 4.0` / `CC0 1.0`):** https://github.com/LX8/pharos
+- **How We Know Interactive Physics & Mathematics Book (`Lx8 Labs`):** https://howweknow.lx8labs.com/
 
 ## License, Legal Scope & Governance
 
