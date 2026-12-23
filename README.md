@@ -1,10 +1,10 @@
 # Aimem Open Local AI Memory Standard (`aimem-open-spec`)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24476260.svg)](https://doi.org/10.5281/zenodo.24476260) [![ORCID](https://img.shields.io/badge/ORCID-0009--0009--0139--3700-A6CE39)](https://orcid.org/0009-0009-0139-3700) [![CI](https://github.com/LX8/aimem-open-spec/actions/workflows/ci.yml/badge.svg)](https://github.com/LX8/aimem-open-spec/actions/workflows/ci.yml) [![REUSE status](https://img.shields.io/badge/REUSE-3.3%20compliant-2563eb)](./REUSE.toml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24476260.svg)](https://doi.org/10.5281/zenodo.24476260) [![ORCID](https://img.shields.io/badge/ORCID-0009--0009--0139--3700-A6CE39)](https://orcid.org/0009-0009-0139-3700) [![CI](https://github.com/LX8/aimem-open-spec/actions/workflows/ci.yml/badge.svg)](https://github.com/LX8/aimem-open-spec/actions/workflows/ci.yml) [![REUSE status](https://img.shields.io/badge/REUSE-3.3%20compliant-2563eb)](./REUSE.toml) [![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-blue.svg)](./LICENSE)
 
-**An open, zero-dependency Rust reference specification, Popperian verification gate, adaptive `FP32/Q8/Q4` vector quantization codec, and reproducible compute-savings benchmark for user-owned local AI memory (`GPL-3.0-or-later`).**
+**Zero-dependency Rust open standard for local-first AI agent memory, Model Context Protocol (MCP) interoperability, Popperian falsification gates, adaptive `FP32/Q8/Q4` vector quantization, and W3C `RO-Crate 1.1` cryptographic portability (`GPL-3.0-or-later`).**
 
-> **Why this exists:** Every new AI session forgets your standards, repeats old mistakes, and wastes cloud GPU compute re-reading your context from scratch. Keeping portable, verified memory locally on your own hardware makes every project faster across any AI tool—while cutting redundant cloud token processing, electricity draw, and demand for new data centers.
+> **Why this exists:** Every new AI coding or research session forgets your architecture rules, repeats old mistakes, and burns cloud GPU tokens re-reading context from scratch. Keeping portable, encrypted (`SQLCipher`-compatible), falsifier-checked memory on your own hardware works across any AI client via MCP — while reducing redundant cloud prefill tokens, electricity draw, and vendor lock-in under GDPR and EU Data Act portability principles.
 
 ---
 
@@ -12,19 +12,23 @@
 
 | Component | Module | What It Verifies |
 | :--- | :--- | :--- |
-| **Protocol Specification** | [`SPEC.md`](./SPEC.md) | Portable `aimem.envelope.v1` JSON-LD / W3C `RO-Crate 1.1` memory schema, non-proprietary open standard |
-| **Popperian Falsifier & DLP Gate** | [`src/lib.rs`](./src/lib.rs) | Fail-closed promotion gate rejecting missing, placeholder, or tautological falsifiers on high-confidence memories + secret/PII leakage blocker |
-| **Adaptive `FP32 → Q8 → Q4` Codec** | [`src/lib.rs`](./src/lib.rs) | Storage-headroom tier selector (`>5 GiB` FP32 · `2–5 GiB` Q8 `4×` · `<2 GiB` Q4 `8×`) with real measured cosine-similarity retention and idle RAM budget (`< 25 MB`) |
-| **Reproducible Token & Energy Benchmark** | [`src/lib.rs`](./src/lib.rs) | Deterministic comparison of full-context re-loading vs selective local recall (`pin_core: false`) with parameterized cloud-energy sensitivity bounds (`Wh` / `1k` tokens) |
-| **Cryptographic Portability (`SHA-256`)** | [`src/lib.rs`](./src/lib.rs) | Exact `FIPS 180-4 SHA-256` content-addressed W3C `RO-Crate` manifest export for vendor-free migration across AI clients |
+| **Open Protocol Specification** | [`SPEC.md`](./SPEC.md) | Portable `aimem.envelope.v1` JSON-LD / W3C `RO-Crate 1.1` local AI memory schema (`CC-BY-SA-4.0`) |
+| **Popperian Falsifier & DLP Gate** | [`src/lib.rs`](./src/lib.rs) | Fail-closed promotion gate rejecting missing, placeholder, or tautological falsifiers on high-confidence memories + credential/secret/PII leakage blocker |
+| **Adaptive `FP32 → Q8 → Q4` Codec** | [`src/lib.rs`](./src/lib.rs) | Storage-headroom tier selector (`>5 GiB` FP32 · `2–5 GiB` Q8 `4×` · `<2 GiB` Q4 `8×`) with measured cosine-similarity retention and `< 25 MB` idle RAM budget |
+| **Reproducible Token & Energy Benchmark** | [`src/lib.rs`](./src/lib.rs) | Deterministic comparison of full-context re-loading vs selective local MCP recall (`pin_core: false`) with parameterized cloud-energy sensitivity bounds (`Wh` / `1k` tokens) |
+| **Cryptographic Portability (`SHA-256`)** | [`src/lib.rs`](./src/lib.rs) | Exact `FIPS 180-4 SHA-256` content-addressed W3C `RO-Crate 1.1` manifest export for vendor-free migration across AI tools |
 
 ---
 
-## Run & Reproduce Offline in 10 Seconds
+## Install & Reproduce Offline in 10 Seconds
 
-Requires only a standard Rust toolchain (`rustc` / `cargo`). Zero network calls, zero third-party crates, zero cloud APIs:
+Requires only a standard Rust toolchain (`rustc` / `cargo`) or Homebrew (`LX8/tap`). Zero network calls, zero third-party crates, zero cloud APIs:
 
 ```bash
+# Option A — Homebrew (macOS / Linux)
+brew tap LX8/tap && brew install aimem-open-spec
+
+# Option B — Build & verify from source
 cargo test --release
 cargo run --release -- bench
 cargo run --release -- quantize-demo
@@ -34,10 +38,12 @@ cargo run --release -- export-manifest
 
 ---
 
-## Companion Open-Source Repositories
+## Companion Open-Source Tools & Documentation (Lx8 Labs)
 
-- **Epistemic & Formal-Proof Verifier (`Rust` / `Wasm`, `GPL-3.0-or-later`):** https://github.com/LX8/tupa-epistemic-verifier
-- **How We Know Interactive Physics & Mathematics Book (`Lx8 Labs`):** https://howweknow.lx8labs.com/
+- **[aimem Product Architecture & Local MCP Engine (`Lx8 Labs`)](https://lx8labs.com/aimem/):** How the `aimem.envelope.v1` open standard pairs with local SQLCipher + hybrid FTS5/vector recall and offline EU AI Act audit packs.
+- **[tupa-epistemic-verifier (`v0.21.1` · `Rust` / `WASM` / `Lean 4`, `GPL-3.0-or-later`)](https://github.com/LX8/tupa-epistemic-verifier):** 30 offline verification engines (`533/533` adversarial mutants killed), `300` zero-Mathlib Lean 4.34.1 proofs, and `82` WebAssembly C-ABI exports ([live browser playground](https://lx8labs.com/verifier/)).
+- **[AI Model Governance & Compliance (`Lx8 Labs`)](https://lx8labs.com/models/):** Fail-closed SPDX licensing, SHA-pinned supply-chain checks, and OWASP CycloneDX 1.7 ML-BOM/CBOM posture.
+- **[Open Science & Permanent Zenodo DOIs (`Lx8 Labs`)](https://lx8labs.com/research/):** Full research catalogue, preprints, and reproducible benchmarks.
 
 ## License, Legal Scope & Governance
 

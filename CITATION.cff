@@ -16,12 +16,21 @@ authors:
 keywords:
   - "local-first AI"
   - "AI memory"
+  - "LLM memory"
+  - "AI agents"
+  - "Model Context Protocol"
+  - "MCP"
+  - "SQLCipher"
+  - "W3C RO-Crate"
   - "open standard"
   - "Rust"
+  - "zero-dependency"
   - "quantization"
   - "privacy"
+  - "GDPR"
+  - "offline-first"
+  - "epistemic verification"
   - "falsification"
-  - "MCP"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.24476259"

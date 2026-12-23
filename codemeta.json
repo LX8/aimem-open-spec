@@ -8,7 +8,8 @@
   "codeRepository": "https://github.com/LX8/aimem-open-spec",
   "issueTracker": "https://github.com/LX8/aimem-open-spec/issues",
   "identifier": "https://doi.org/10.5281/zenodo.24476259",
-  "url": "https://github.com/LX8/aimem-open-spec",
+  "url": "https://lx8labs.com/aimem/",
+  "softwareHelp": "https://lx8labs.com/aimem/",
   "programmingLanguage": [
     "Rust"
   ],
@@ -29,22 +30,33 @@
       "@id": "https://orcid.org/0009-0009-0139-3700",
       "givenName": "Alexei",
       "familyName": "Lemos Cavalcante Ferreira",
-      "email": "ferreira.alexei@gmail.com",
+      "email": "hi@lx8labs.com",
       "affiliation": {
         "@type": "Organization",
-        "name": "Lx8 Labs (Berlin, Germany)"
+        "name": "Lx8 Labs (Berlin, Germany)",
+        "url": "https://lx8labs.com/"
       }
     }
   ],
   "keywords": [
     "local-first",
+    "offline-first",
     "open standard",
+    "Model Context Protocol",
+    "MCP",
+    "AI memory",
+    "LLM memory",
+    "AI agents",
     "W3C RO-Crate",
     "SQLCipher",
+    "SQLite",
     "Rust",
+    "zero-dependency",
     "WASI",
     "quantization",
     "privacy",
+    "GDPR",
+    "epistemic verification",
     "REUSE 3.3",
     "EU Data Act"
   ]
