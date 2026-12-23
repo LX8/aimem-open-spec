@@ -20,6 +20,41 @@
 
 ---
 
+## Architecture (`aimem.envelope.v1` Local Pipeline)
+
+```mermaid
+flowchart LR
+  A["Markdown / Agent Proposal"] --> B["DLP & Secret Guard\n(Blocks keys, tokens, IBAN/PII)"]
+  B --> C["Popperian Falsifier Gate\n(Rejects missing/tautological falsifiers)"]
+  C --> D["Adaptive Quantizer\n(>5 GiB FP32 · 2–5 GiB Q8 · <2 GiB Q4)"]
+  D --> E["Local Encrypted Vault\n(SQLCipher / Selective Top-k MCP Recall)"]
+  E --> F["W3C RO-Crate 1.1\n(FIPS 180-4 SHA-256 Portable Export)"]
+```
+
+## Reproducible Offline Benchmarks (Zero External Crates)
+
+Run `cargo run --release -- bench` and `cargo run --release -- quantize-demo` locally to reproduce these exact deterministic measurements (zero network calls):
+
+| Metric | Measured Offline Output | Notes |
+| :--- | :--- | :--- |
+| **Context Token Reduction** | **`95.45%`** (`4,596` → `209` tokens/turn) | Top-`k=3` selective local recall (`pin_core: false`), `Recall@1 = true` |
+| **Local Retrieval Latency** | **`1.45 ms`** (`1,448 µs`) | 64-entry corpus, pure-std Rust `--release` |
+| **Avoided Cloud Tokens / 1k Turns** | **`4,387,000` tokens** | Parameterized sensitivity: `219.4 Wh` (`0.05 Wh/1k`) to `2,193.5 Wh` (`0.50 Wh/1k`) |
+| **Adaptive `Q8` Compression (`2–5 GiB`)** | **`4.0×`** (`1,536 B` → `384 B`, `384-dim`) | Cosine similarity retention: **`0.999992`** |
+| **Adaptive `Q4` Compression (`< 2 GiB`)** | **`8.0×`** (`1,536 B` → `192 B`, `384-dim`) | Cosine similarity retention: **`0.997525`** |
+| **Idle Embedding Arena RSS** | **`16.5 MiB`** (from `108.5 MiB` active) | Auto-evicted after 300s idle (`< 25.0 MiB` budget) |
+
+### Why `aimem-open-spec` vs Cloud Vector Memory?
+
+| Capability | Cloud AI Memory SaaS | `aimem-open-spec` (`GPL-3.0`) |
+| :--- | :--- | :--- |
+| **Data Custody & Egress** | Hosted third-party servers | **100% local-first** (`0 KB` egress, plain Markdown + SQLCipher) |
+| **AI Tool Lock-In** | Single-vendor silo | **MCP-interoperable** + W3C `RO-Crate 1.1` `SHA-256` export |
+| **Hallucination / Drift Guard** | Unverified summary overwrite | **Fail-closed Popperian falsifier gate** + DLP secret blocker |
+| **Hardware Footprint** | Fixed cloud billing | **Adaptive `FP32/Q8/Q4`** + `< 25 MiB` idle RAM |
+
+---
+
 ## Install & Reproduce Offline in 10 Seconds
 
 Requires only a standard Rust toolchain (`rustc` / `cargo`) or Homebrew (`LX8/tap`). Zero network calls, zero third-party crates, zero cloud APIs:
