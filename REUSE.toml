@@ -6,6 +6,7 @@ SPDX-PackageDownloadLocation = "https://github.com/LX8/aimem-open-spec"
 [[annotations]]
 path = [
     "src/**",
+    "tests/**",
     "Cargo.toml",
     ".github/**",
 ]
