@@ -1,0 +1,37 @@
+<!--
+SPDX-FileCopyrightText: 2026 Alexei Lemos Cavalcante Ferreira <hi@lx8labs.com>
+SPDX-License-Identifier: CC-BY-SA-4.0
+-->
+
+# `aimem-open-spec` — AI Agent & Crawler Reference (`llms.txt`)
+
+> Open, zero-dependency local-first AI memory protocol (`aimem.envelope.v1`), fail-closed Popperian falsifier & statutory DLP gate, adaptive `FP32`/`Q8`/`Q4` vector quantization, and deterministic compute-savings benchmark in pure standard-library Rust (`GPL-3.0-or-later`).
+
+- **Repository:** [https://github.com/LX8/aimem-open-spec](https://github.com/LX8/aimem-open-spec)
+- **Permanent Zenodo DOI:** [https://doi.org/10.5281/zenodo.24476260](https://doi.org/10.5281/zenodo.24476260)
+- **Product Overview:** [https://lx8labs.com/aimem/](https://lx8labs.com/aimem/)
+- **Companion Verifier:** [tupa-epistemic-verifier (`v0.21.1`)](https://github.com/LX8/tupa-epistemic-verifier) · [Live Browser Playground](https://lx8labs.com/verifier/)
+- **Homebrew Install:** `brew tap LX8/tap && brew install aimem-open-spec`
+- **Contact:** `hi@lx8labs.com`
+
+## Core Protocol Invariants (`SPEC.md`)
+
+1. **Portable Markdown + W3C RO-Crate 1.1 + FIPS 180-4 SHA-256 (`aimem.envelope.v1`):** Plain-text user-owned memories portable across Claude Code, Codex, Cursor, Windsurf, Gemini, Cline, Kimi, and local LLMs with zero cloud lock-in.
+2. **Fail-Closed Popperian Falsifier Gate:** Entries claiming `verified`, `proven`, or `consensus` MUST carry a concrete, non-placeholder `falsifier` (`>= 12` chars); stubs and tautologies fail closed.
+3. **Write-Boundary Statutory & Secret DLP:** Blocks secrets, credentials, and regulated personal identifiers (e.g., IBAN MOD-97, ISO 7064) before promotion.
+4. **Adaptive Multi-Tier Quantization:** `FP32` (`> 5.0 GiB` headroom) → `Q8` (`2.0–5.0 GiB`, `3.92x` savings, `0.999992` cosine similarity) → `Q4` (`< 2.0 GiB`, `7.62x` savings, `0.997525` cosine similarity).
+
+## Reproduced Offline Benchmarks (`cargo test --release`: `10/10 PASS`)
+
+- **Context Token Reduction:** `95.45%` (`4,596 -> 209` tokens/turn, top-`k=3` selective recall, `pin_core: false`, `Recall@1 = true`)
+- **Local Retrieval Latency:** `1.45 ms` (`1,448 µs`, 64-entry corpus, pure-std Rust `--release`)
+- **Idle RSS Footprint:** `16.5 MiB`
+- **External Dependencies / Cloud Egress:** `0` crates / `0 KB`
+
+## Key Files
+
+- [README.md](./README.md) — Architecture pipeline, benchmarks, cloud comparison table & CLI quickstart
+- [SPEC.md](./SPEC.md) — Normative `aimem.envelope.v1` schema & compute-savings accounting model
+- [src/lib.rs](./src/lib.rs) — Zero-dependency Rust reference validator, quantizer & deterministic unit tests
+- [CITATION.cff](./CITATION.cff) & [codemeta.json](./codemeta.json) — Academic & software citation metadata
+- [SECURITY.md](./SECURITY.md) & [ETHICS.md](./ETHICS.md) — Vulnerability disclosure & EU CRA / GDPR / LGPD scope

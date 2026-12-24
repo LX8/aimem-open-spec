@@ -1,5 +1,5 @@
 <!--
-SPDX-FileCopyrightText: 2026 Alexei Lemos Cavalcante Ferreira <ferreira.alexei@gmail.com>
+SPDX-FileCopyrightText: 2026 Alexei Lemos Cavalcante Ferreira <hi@lx8labs.com>
 SPDX-License-Identifier: CC-BY-SA-4.0
 -->
 

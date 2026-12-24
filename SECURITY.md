@@ -1,5 +1,5 @@
 <!--
-SPDX-FileCopyrightText: 2026 Alexei Lemos Cavalcante Ferreira <ferreira.alexei@gmail.com>
+SPDX-FileCopyrightText: 2026 Alexei Lemos Cavalcante Ferreira <hi@lx8labs.com>
 SPDX-License-Identifier: CC-BY-SA-4.0
 -->
 
@@ -9,7 +9,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 If you discover a bypass in the Popperian promotion gate, statutory DLP/secret-redaction pattern evasion (IBAN MOD-97, ISO 7064, API secrets), canonical SHA-256 hashing non-determinism, or parser/memory-safety issues, please report it **privately**:
 
-- **Email:** [ferreira.alexei@gmail.com](mailto:ferreira.alexei@gmail.com)
+- **Email:** [hi@lx8labs.com](mailto:hi@lx8labs.com) (RFC 9116 policy: [https://lx8labs.com/.well-known/security.txt](https://lx8labs.com/.well-known/security.txt))
 - **Subject:** `[security][aimem-open-spec] <one-line summary>`
 - **Coordinated disclosure timeline:** Default **90 days** from acknowledgement.
 

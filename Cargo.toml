@@ -3,9 +3,11 @@ name = "aimem-open-spec"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "Open Local-First AI Memory Protocol, Adaptive Quantization & Compute-Savings Benchmark (Zero External Dependencies)"
+description = "Open Local-First AI Memory Protocol (aimem.envelope.v1), Popperian Falsifier Gate & Adaptive FP32/Q8/Q4 Quantization Benchmark (Zero External Dependencies)"
+homepage = "https://lx8labs.com/aimem/"
+documentation = "https://github.com/LX8/aimem-open-spec/blob/main/SPEC.md"
 repository = "https://github.com/LX8/aimem-open-spec"
-keywords = ["local-first", "sovereign-ai", "memory", "quantization", "verification"]
+keywords = ["local-first", "ai-memory", "mcp", "quantization", "verification"]
 categories = ["command-line-utilities", "science", "encoding"]
 
 [dependencies]
