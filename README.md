@@ -6,6 +6,20 @@
 
 > **Why this exists:** Every new AI coding or research session forgets your architecture rules, repeats old mistakes, and burns cloud GPU tokens re-reading context from scratch. Keeping portable, encrypted (`SQLCipher`-compatible), falsifier-checked memory on your own hardware works across any AI client via MCP — while reducing redundant cloud prefill tokens, electricity draw, and vendor lock-in under GDPR and EU Data Act portability principles.
 
+## Start in 30 Seconds (Plain English)
+
+```bash
+# Option 1 — Install via Homebrew (macOS / Linux)
+brew tap LX8/tap && brew install aimem-open-spec
+
+# Option 2 — Build & run from source (zero external crates, 100% offline)
+cargo run --release -- bench          # See 95.45% token savings locally in ~1.5 ms
+cargo run --release -- quantize-demo  # Test adaptive FP32 / Q8 / Q4 compression
+cargo test --release                  # Verify DLP secret-blocking & Popperian gates
+```
+
+New to local-first AI memory? Read the plain-language guide at **[lx8labs.com/guide/](https://lx8labs.com/guide/)** and our peaceful anti-Big-Tech covenant in [`ETHICS.md`](./ETHICS.md).
+
 ---
 
 ## What Is Included (Zero External Crates · Runs Offline in Milliseconds)
