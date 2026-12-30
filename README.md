@@ -1,6 +1,6 @@
 # Aimem Open Local AI Memory Standard (`aimem-open-spec`)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24476260.svg)](https://doi.org/10.5281/zenodo.24476260) [![ORCID](https://img.shields.io/badge/ORCID-0009--0009--0139--3700-A6CE39)](https://orcid.org/0009-0009-0139-3700) [![CI](https://github.com/LX8/aimem-open-spec/actions/workflows/ci.yml/badge.svg)](https://github.com/LX8/aimem-open-spec/actions/workflows/ci.yml) [![REUSE status](https://img.shields.io/badge/REUSE-3.3%20compliant-2563eb)](./REUSE.toml) [![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-blue.svg)](./LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24476260.svg)](https://doi.org/10.5281/zenodo.24476260) [![ORCID](https://img.shields.io/badge/ORCID-0009--0009--0139--3700-2563eb)](https://orcid.org/0009-0009-0139-3700) [![CI](https://github.com/LX8/aimem-open-spec/actions/workflows/ci.yml/badge.svg)](https://github.com/LX8/aimem-open-spec/actions/workflows/ci.yml) [![REUSE status](https://img.shields.io/badge/REUSE-3.3%20compliant-7c3aed)](./REUSE.toml) [![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-2563eb.svg)](./LICENSE)
 
 **Zero-dependency Rust open standard for local-first AI agent memory, Model Context Protocol (MCP) interoperability, Popperian falsification gates, adaptive `FP32/Q8/Q4` vector quantization, and W3C `RO-Crate 1.1` cryptographic portability (`GPL-3.0-or-later`).**
 
@@ -18,7 +18,7 @@ cargo run --release -- quantize-demo  # Test adaptive FP32 / Q8 / Q4 compression
 cargo test --release                  # Verify DLP secret-blocking & Popperian gates
 ```
 
-New to local-first AI memory? Read the plain-language guide at **[lx8labs.com/guide/](https://lx8labs.com/guide/)** and our peaceful anti-Big-Tech covenant in [`ETHICS.md`](./ETHICS.md).
+New to local-first AI memory? Read the plain-language guide at **[lx8labs.com/guide/](https://lx8labs.com/guide/)** and our peaceful anti-Big-Tech covenant in [`ETHICS.md`](./ETHICS.md). If running `cargo run --release -- bench` reproduces the `95.45%` token reduction on your machine, starring the repository or citing the Zenodo DOI helps other researchers find the open standard.
 
 ---
 
@@ -90,12 +90,15 @@ cargo run --release -- export-manifest
 ## Companion Open-Source Tools & Documentation (Lx8 Labs)
 
 - **[aimem Product Architecture & Local MCP Engine (`Lx8 Labs`)](https://lx8labs.com/aimem/):** How the `aimem.envelope.v1` open standard pairs with local SQLCipher + hybrid FTS5/vector recall and offline EU AI Act audit packs.
-- **[tupa-epistemic-verifier (`v0.21.1` · `Rust` / `WASM` / `Lean 4`, `GPL-3.0-or-later`)](https://github.com/LX8/tupa-epistemic-verifier):** 30 offline verification engines (`533/533` adversarial mutants killed), `300` zero-Mathlib Lean 4.34.1 proofs, and `82` WebAssembly C-ABI exports ([live browser playground](https://lx8labs.com/verifier/)).
+- **[tupa-epistemic-verifier (`v0.21.1` · `Rust` / `WASM` / `Lean 4`, `AGPL-3.0-or-later`)](https://github.com/LX8/tupa-epistemic-verifier):** 30 offline verification engines (`533/533` adversarial mutants killed), `300` zero-Mathlib Lean 4.34.1 proofs on `main`, and `82` WebAssembly C-ABI exports ([live browser playground](https://lx8labs.com/verifier/)).
 - **[AI Model Governance & Compliance (`Lx8 Labs`)](https://lx8labs.com/models/):** Fail-closed SPDX licensing, SHA-pinned supply-chain checks, and OWASP CycloneDX 1.7 ML-BOM/CBOM posture.
 - **[Open Science & Permanent Zenodo DOIs (`Lx8 Labs`)](https://lx8labs.com/research/):** Full research catalogue, preprints, and reproducible benchmarks.
 
 ## License, Legal Scope & Governance
 
-- **FSFE REUSE 3.3 Compliant ([REUSE.toml](./REUSE.toml)):** Reference validator code (`src/**`, `Cargo.toml`, `.github/**`) is licensed under **GNU General Public License v3.0 or later (`GPL-3.0-or-later`, [`LICENSE`](./LICENSE))**; the open protocol specification ([`SPEC.md`](./SPEC.md)) and documentation under **`CC-BY-SA-4.0`**; and metadata manifests ([`CITATION.cff`](./CITATION.cff), [`codemeta.json`](./codemeta.json)) under **`CC0-1.0`**.
+- **FSFE REUSE 3.3 Compliant ([REUSE.toml](./REUSE.toml)):**
+  - Reference validator code (`src/**`, `Cargo.toml`, CI workflows): GNU General Public License v3.0 or later (`GPL-3.0-or-later`, see [LICENSE](./LICENSE)).
+  - Open protocol specification ([SPEC.md](./SPEC.md)) and documentation: `CC-BY-SA-4.0`.
+  - Citation and metadata manifests ([CITATION.cff](./CITATION.cff), [codemeta.json](./codemeta.json)): `CC0-1.0`.
 - **Security, Privacy & EU CRA Boundary:** See [`SECURITY.md`](./SECURITY.md) (90-day disclosure, EU Data Act / GDPR / LGPD offline privacy, EU CRA Recital 18 non-commercial open-source scope, GPLv3 §§ 15–16 warranty notice).
 - **Five-Layer Ethics Scope & DCO 1.1 Contributing:** See [`ETHICS.md`](./ETHICS.md) and [`CONTRIBUTING.md`](./CONTRIBUTING.md). Independently usable with zero commercial dependencies.
