@@ -23,6 +23,7 @@ path = [
     "CONTRIBUTING.md",
     "CHANGELOG.md",
     "llms.txt",
+    "docs/**",
 ]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Alexei Lemos Cavalcante Ferreira <hi@lx8labs.com>"

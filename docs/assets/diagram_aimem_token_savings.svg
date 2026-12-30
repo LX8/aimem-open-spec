@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-labelledby="aim-t aim-d">
+  <title id="aim-t">aimem-open-spec — Cut AI Agent Context Tokens by 95.45% Offline in 1.45 ms</title>
+  <desc id="aim-d">Side-by-side comparison showing full-context cloud reloading at 4,596 tokens per turn versus aimem selective local Rust MCP recall at 209 tokens per turn in 1.45 milliseconds with DLP secret blocking and Popperian falsifier gates.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="barTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="barRed" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f43f5e"/>
+      <stop offset="100%" stop-color="#fb7185"/>
+    </linearGradient>
+    <linearGradient id="barBlue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="600" rx="20" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1200" height="6" fill="url(#barTop)"/>
+
+  <!-- Header -->
+  <text x="56" y="64" fill="#38bdf8" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="1.6">AIMEM OPEN STANDARD · ZERO-DEPENDENCY RUST · GPL-3.0-OR-LATER</text>
+  <text x="56" y="114" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="38" font-weight="800">Stop Re-Sending Your Entire Project Every Prompt</text>
+  <text x="56" y="148" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="20">Offline benchmark (cargo run --release -- bench): 95.45% fewer tokens in 1.45 ms</text>
+
+  <!-- Left panel: Visual Bar Comparison -->
+  <rect x="56" y="182" width="660" height="316" rx="16" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="86" y="222" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="20" font-weight="700">Measured Context Tokens Sent Per Turn</text>
+
+  <!-- Baseline Bar -->
+  <text x="86" y="268" fill="#fda4af" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="700">Full-Context Reload (Typical AI Session)</text>
+  <rect x="86" y="282" width="580" height="46" rx="10" fill="url(#barRed)"/>
+  <text x="106" y="312" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="20" font-weight="800">4,596 tokens / turn</text>
+
+  <!-- aimem Bar -->
+  <text x="86" y="374" fill="#7dd3fc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="700">aimem Selective Local MCP Recall (top-k = 3 · Recall@1 = 100%)</text>
+  <rect x="86" y="388" width="580" height="46" rx="10" fill="#1e293b"/>
+  <rect x="86" y="388" width="38" height="46" rx="10" fill="url(#barBlue)"/>
+  <text x="142" y="418" fill="#38bdf8" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="800">209 tokens / turn  (−95.45% · 1.45 ms)</text>
+
+  <text x="86" y="472" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="15">4.38M avoided tokens / 1k turns · 0 KB cloud egress · 16.5 MiB idle RAM</text>
+
+  <!-- Right panel: 3 Built-In Safety Gates -->
+  <rect x="744" y="182" width="400" height="316" rx="16" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="774" y="222" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="20" font-weight="700">3 Built-In Local Shields</text>
+
+  <rect x="774" y="246" width="340" height="68" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="794" y="274" fill="#38bdf8" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="800">1. DLP Secret Blocker</text>
+  <text x="794" y="298" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="14">Stops API keys, tokens &amp; PII before write</text>
+
+  <rect x="774" y="328" width="340" height="68" rx="12" fill="#1e293b" stroke="#818cf8" stroke-width="1.2"/>
+  <text x="794" y="356" fill="#a5b4fc" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="800">2. Popperian Falsifier Gate</text>
+  <text x="794" y="380" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="14">Rejects untestable AI claims fail-closed</text>
+
+  <rect x="774" y="410" width="340" height="68" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="794" y="438" fill="#fbbf24" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="800">3. Adaptive Q8/Q4 &amp; RO-Crate</text>
+  <text x="794" y="462" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="14">4x–8x compression · SHA-256 portable export</text>
+
+  <!-- Footer -->
+  <text x="56" y="556" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="600">github.com/LX8/aimem-open-spec  ·  Zenodo DOI 10.5281/zenodo.24476260  ·  Lx8 Labs</text>
+</svg>

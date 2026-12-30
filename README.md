@@ -2,7 +2,9 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24476260.svg)](https://doi.org/10.5281/zenodo.24476260) [![ORCID](https://img.shields.io/badge/ORCID-0009--0009--0139--3700-2563eb)](https://orcid.org/0009-0009-0139-3700) [![CI](https://github.com/LX8/aimem-open-spec/actions/workflows/ci.yml/badge.svg)](https://github.com/LX8/aimem-open-spec/actions/workflows/ci.yml) [![REUSE status](https://img.shields.io/badge/REUSE-3.3%20compliant-7c3aed)](./REUSE.toml) [![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-2563eb.svg)](./LICENSE)
 
-**Zero-dependency Rust open standard for local-first AI agent memory, Model Context Protocol (MCP) interoperability, Popperian falsification gates, adaptive `FP32/Q8/Q4` vector quantization, and W3C `RO-Crate 1.1` cryptographic portability (`GPL-3.0-or-later`).**
+**Cut AI agent context tokens by `95.45%` (`4,596 → 209` tokens/turn in `1.45 ms`) using an open, zero-dependency Rust standard for local-first MCP memory, secret-leak blocking, Popperian falsifier gates, and adaptive `FP32/Q8/Q4` quantization (`GPL-3.0-or-later`).**
+
+![aimem-open-spec — Cut AI Agent Context Tokens by 95.45% Offline in 1.45 ms](./docs/assets/diagram_aimem_token_savings.svg)
 
 > **Why this exists:** Every new AI coding or research session forgets your architecture rules, repeats old mistakes, and burns cloud GPU tokens re-reading context from scratch. Keeping portable, encrypted (`SQLCipher`-compatible), falsifier-checked memory on your own hardware works across any AI client via MCP — while reducing redundant cloud prefill tokens, electricity draw, and vendor lock-in under GDPR and EU Data Act portability principles.
 
