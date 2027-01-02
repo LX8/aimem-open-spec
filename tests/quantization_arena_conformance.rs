@@ -38,7 +38,7 @@ fn q8_and_odd_length_q4_roundtrip_preserve_high_cosine_and_handle_zero_vectors()
     );
 
     let q4 = quantize_q4_packed(&v);
-    assert_eq!(q4.packed.len(), (v.len() + 1) / 2);
+    assert_eq!(q4.packed.len(), v.len().div_ceil(2));
     let r4 = dequantize_q4_packed(&q4);
     assert_eq!(r4.len(), v.len());
     assert!(

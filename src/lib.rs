@@ -11,6 +11,8 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::time::Instant;
 
+pub mod bounded_rsi;
+
 pub const SCHEMA_VERSION: &str = "aimem.envelope.v1";
 pub const IDLE_RSS_BUDGET_MIB: f64 = 25.0;
 pub const IDLE_EVICTION_TIMEOUT_SECS: u64 = 300;
@@ -296,7 +298,7 @@ pub fn dequantize_q8(q: &QuantizedQ8) -> Vec<f32> {
 pub fn quantize_q4_packed(vec: &[f32]) -> QuantizedQ4 {
     let max_abs = vec.iter().fold(0.0_f32, |acc, &x| acc.max(x.abs()));
     let scale = if max_abs > 0.0 { max_abs / 7.0 } else { 1.0 };
-    let mut packed = Vec::with_capacity((vec.len() + 1) / 2);
+    let mut packed = Vec::with_capacity(vec.len().div_ceil(2));
     let mut i = 0;
     while i < vec.len() {
         let q0 = ((vec[i] / scale).round().clamp(-7.0, 7.0) as i8 + 8) as u8;
@@ -612,7 +614,7 @@ pub fn sha256_hex(input: &[u8]) -> String {
     ];
 
     let bit_len = (input.len() as u64).wrapping_mul(8);
-    let mut msg = Vec::with_capacity(((input.len() + 9 + 63) / 64) * 64);
+    let mut msg = Vec::with_capacity((input.len() + 9).div_ceil(64) * 64);
     msg.extend_from_slice(input);
     msg.push(0x80);
     while (msg.len() % 64) != 56 {
@@ -841,8 +843,8 @@ mod tests {
     #[test]
     fn test_ro_crate_manifest_is_deterministic_and_tamper_evident() {
         let e1 = sample_valid_envelope();
-        let (m1, root1) = export_ro_crate_manifest(&[e1.clone()]).expect("valid export");
-        let (m2, root2) = export_ro_crate_manifest(&[e1.clone()]).expect("deterministic");
+        let (m1, root1) = export_ro_crate_manifest(std::slice::from_ref(&e1)).expect("valid export");
+        let (m2, root2) = export_ro_crate_manifest(std::slice::from_ref(&e1)).expect("deterministic");
         assert_eq!(m1, m2);
         assert_eq!(root1, root2);
         assert!(m1.contains("https://w3id.org/ro/crate/1.1/context"));
